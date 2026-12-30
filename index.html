@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bacteriología clínica: tinciones, medios, pruebas y mapa del cuerpo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<nav aria-label="Secciones">
+  <a href="#intro">Introducción</a><a href="#tinciones">Tinciones</a><a href="#medios">Medios de cultivo</a><a href="#grupos">Grupos de bacterias</a><a href="#bioquimica">Pruebas bioquímicas</a>
+</nav>
+
+<header class="portada">
+  <h1>Bacteriología clínica</h1>
+  <p>Cómo se ven, cómo se cultivan, cómo se identifican y dónde causan infección las bacterias de las unidades 2, 3 y 4.</p>
+  <p class="unidades"><span class="u2">Unidad 2: piel, mucosas y tejidos blandos</span><span class="u3">Unidad 3: tracto urinario y gastrointestinal</span><span class="u4">Unidad 4: respiratorio, sistema nervioso central y bacteriemias</span></p>
+</header>
+
+<main>
+<section id="intro">
+  <h2>¿Qué es la bacteriología?</h2>
+  <p>Es la parte de la microbiología que estudia las bacterias: cómo son, cómo viven, cómo causan enfermedad y cómo se identifican. En el laboratorio clínico responde dos preguntas: <b>qué bacteria causa la infección</b> y <b>a qué antibióticos es sensible</b>.</p>
+  <dl class="hechos">
+    <div><dt>Procariotas</dt><dd>No tienen núcleo (tienen nucleoide). Miden entre 0,1 y 4 µm y casi todas tienen pared de peptidoglicano.</dd></div>
+    <div><dt>Se dividen por fisión binaria</dt><dd>Una célula da dos. En condiciones ideales, <i>E. coli</i> se duplica cada 20 minutos aproximadamente.</dd></div>
+    <div><dt>Casi todas son inofensivas</dt><dd>Forman la flora normal de piel, boca e intestino. El laboratorio busca a las pocas que enferman.</dd></div>
+  </dl>
+  <p class="aviso"><b>Sitio estéril o no estéril:</b> en sangre o LCR, cualquier bacteria importa. En piel, garganta o heces siempre hay flora normal, y el patógeno se busca entre ella.</p>
+  <h3>Formas y agrupaciones</h3>
+  <p>Tres formas básicas (coco, bacilo y espiral) y varias formas intermedias. En los cocos, lo que cambia el nombre es el plano en el que se dividen.</p>
+  <div id="formas"></div>
+  <h3>Del paciente al resultado</h3>
+  <ol class="ruta">
+    <li><b>Toma de la muestra.</b> Antes del antibiótico y desde el sitio correcto.</li>
+    <li><b>Transporte.</b> Rotulada y rápida. Algunas bacterias mueren en minutos.</li>
+    <li><b>Gram directo y siembra.</b> Se mira al microscopio y se siembra en los medios adecuados.</li>
+    <li><b>Identificación.</b> Pruebas bioquímicas, o equipos automatizados y espectrometría de masas.</li>
+    <li><b>Antibiograma.</b> Se mide qué antibióticos frenan a la bacteria y se informa al médico.</li>
+  </ol>
+  <h3 id="mapa">Mapa del cuerpo: unidades 2, 3 y 4</h3>
+  <p>Toca una zona resaltada (o elígela en la lista) para ver sus bacterias, las enfermedades que causan y las muestras que se envían al laboratorio.</p>
+  <div class="zonas" id="zonas"></div>
+  <div class="mapa">
+    <div class="cuerpo"><svg id="cuerpo" viewBox="0 0 600 860" aria-label="Cuerpo humano con las zonas de infección"></svg></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="tinciones">
+  <h2>Tinciones básicas</h2>
+  <p>Las bacterias casi no tienen color ni contraste. La tinción las hace visibles y, además, las clasifica según la estructura de su pared.</p>
+
+  <h3>Tinción de Gram</h3>
+  <p>Fue desarrollada por Hans Christian Gram y divide a casi todas las bacterias en dos grupos según su pared. Avanza paso a paso y observa qué le pasa a cada célula y a su pared.</p>
+  <div id="gram-lab"></div>
+  <div class="comparar">
+    <div class="gp"><h4>Gram positivas (azul-violeta)</h4><p>Pared gruesa de peptidoglicano con ácidos teicoicos y sin membrana externa. Retienen el complejo cristal violeta-lugol. Ejemplos: <i>Staphylococcus</i>, <i>Streptococcus</i>, <i>Enterococcus</i>, <i>Clostridium</i>, <i>Corynebacterium</i>.</p></div>
+    <div class="gn"><h4>Gram negativas (rojo-rosa)</h4><p>Pared delgada de peptidoglicano y una membrana externa con lipopolisacárido (LPS), que actúa como endotoxina. El alcohol-acetona disuelve la membrana externa y pierden el color. Ejemplos: <i>E. coli</i>, <i>Klebsiella</i>, <i>Pseudomonas</i>, <i>Salmonella</i>, <i>Haemophilus</i>.</p></div>
+  </div>
+  <p class="aviso"><b>Gram variable y excepciones:</b> hay bacterias del mismo género que se ven positivas o negativas según nutrientes, temperatura, pH o electrolitos del cultivo. <i>Mycoplasma</i> no tiene pared y <i>Mycobacterium</i> tiene demasiados ácidos micólicos: ninguno se tiñe bien con Gram.</p>
+  <h4 class="sub">Procedimiento paso a paso</h4>
+  <div id="gram-proc"></div>
+  <h4 class="sub">Así se ven al microscopio (100X)</h4>
+  <div id="gram-mic" class="galeria"></div>
+
+  <h3>Tinción de Ziehl-Neelsen (ácido-alcohol resistencia)</h3>
+  <p>Separa a las bacterias en dos grupos: las que resisten la decoloración con alcohol-ácido (BAAR positivas) y las que no. Es rápida, barata y es la base de la baciloscopía para tuberculosis y lepra. Sirve en esputo, LCR, líquidos, aspirados, biopsias y colonias aisladas.</p>
+  <div id="zn-lab"></div>
+  <div class="dos-col">
+    <div>
+      <h4>Fundamento</h4>
+      <p>Las micobacterias están cubiertas por una pared gruesa y cerosa que rechaza los colorantes comunes. Una vez teñidas, resisten la decoloración con alcohol-ácido por los <b>ácidos micólicos</b> de su pared, unidos al peptidoglicano por un arabinogalactano. Los ácidos micólicos también existen en <i>Nocardia</i> y <i>Corynebacterium</i>.</p>
+      <p>En la técnica clásica se calienta la carbolfucsina hasta emitir vapores: el calor ablanda las ceras y el colorante penetra. Al enfriar con agua, la pared se solidifica de nuevo y retiene el color frente al alcohol-ácido.</p>
+      <p><b>Kinyoun</b> es la variante "en frío": usa un detergente (tergitol) en lugar de calor.</p>
+    </div>
+    <figure data-fig="pared-mico"><figcaption>Pared de las micobacterias: ácidos micólicos, arabinogalactano y peptidoglicano.</figcaption></figure>
+  </div>
+  <h4 class="sub">Procedimiento paso a paso</h4>
+  <div id="zn-proc"></div>
+  <h4 class="sub">Resultado al microscopio</h4>
+  <div id="zn-mic" class="galeria"></div>
+</section>
+
+<section id="medios">
+  <h2>Medios de cultivo</h2>
+  <p>Un medio de cultivo aporta nutrientes, agua y sales para que las bacterias se multipliquen. Los <b>sólidos</b> llevan agar y permiten ver colonias aisladas; los <b>líquidos</b> sirven para enriquecer. Se eligen según la muestra y la bacteria que se sospecha.</p>
+  <div class="pestanas" id="medios-filtros"></div>
+  <div class="medios" id="medios-grid"></div>
+</section>
+
+<section id="grupos">
+  <h2>Grupos de bacterias</h2>
+  <p>Clasificar es agrupar a las bacterias por lo que tienen en común, para saber qué prueba hacer después. Cada criterio separa a las bacterias en grupos, y cada grupo existe por una razón biológica concreta: la estructura de su pared, su relación con el oxígeno o las enzimas que tienen.</p>
+  <p class="aviso"><b>Criterio de Cowan y Steel:</b> es el punto de partida de la identificación. En bacterias Gram positivas se evalúan morfología, ácido-resistencia, esporas, movilidad, requerimiento de oxígeno, catalasa, oxidasa, producción de ácido desde glucosa y vía metabólica de los carbohidratos. En las Gram negativas se evalúan los mismos, excepto esporas y ácido-resistencia.</p>
+  <div class="pestanas" id="grupos-tabs"></div>
+  <div id="grupos-cont"></div>
+  <h3>Ficha de clasificación por bacteria</h3>
+  <p>Elige una bacteria (o toca una de las etiquetas de arriba) y verás en qué grupo cae para cada criterio, con la razón.</p>
+  <label>Bacteria <select id="grupos-sel"></select></label>
+  <div id="grupos-ficha"></div>
+  <h3>Camino de decisión para bacilos y cocos Gram negativos</h3>
+  <div id="grupos-arbol"></div>
+</section>
+
+<section id="bioquimica">
+  <h2>Pruebas bioquímicas</h2>
+  <p>Después de aislar la colonia, se estudia su metabolismo: qué azúcares fermenta, qué enzimas tiene, qué sustratos usa. Algunas pruebas se leen en segundos (catalasa, oxidasa) y otras necesitan de 18 a 48 horas de incubación.</p>
+
+  <h3>Bacilos Gram negativos: galería de enterobacterias</h3>
+  <p>La batería clásica incluye <b>TSI, citrato, urea, SIM, MIO, LIA y rojo de metilo</b>. Aquí se agregan ONPG y sorbitol, que también aparecen en tu tarjeta de referencia. Elige una bacteria para ver sus tubos, o usa el aislamiento misterioso e interpreta los tubos.</p>
+  <div class="gnb-controles">
+    <label>Aislamiento <select id="gnb-sel"></select></label>
+    <button id="gnb-inc" class="boton">Inocular e incubar 24 h</button>
+    <button id="gnb-nuevo">Reiniciar</button>
+  </div>
+  <div id="gnb-tubos" class="rack"></div>
+  <article class="ficha" id="gnb-fund" aria-live="polite"></article>
+  <div id="gnb-lectura"></div>
+  <details class="refs" open>
+    <summary>Tarjeta de referencia: perfil de cada bacteria</summary>
+    <div class="tabla"><div id="tabla-ref"></div></div>
+    <p class="nota"><span class="lg p">+</span> positivo <span class="lg n">−</span> negativo <span class="lg v">V</span> variable. En esta tarjeta, <i>Proteus vulgaris</i> figura como indol − y ornitina +, <i>P. mirabilis</i> como indol + y ornitina −, <i>S.</i> Typhi como citrato + y <i>Yersinia enterocolitica</i> como H₂S +. Estos valores difieren de los textos de referencia habituales: confírmalos con tu docente.</p>
+  </details>
+
+  <h3>Cocos Gram positivos</h3>
+  <p>Aquí se usan baterías más cortas: <b>hemólisis, catalasa, coagulasa, manitol salado, bacitracina, optoquina, bilis-esculina y NaCl 6,5 %</b>. Elige un aislamiento misterioso y realiza solo las pruebas que necesites: menos pruebas, mejor resultado.</p>
+  <div class="gnb-controles">
+    <button id="gpc-nuevo" class="boton">Nuevo aislamiento misterioso</button>
+    <span id="gpc-cuenta" aria-live="polite"></span>
+  </div>
+  <div id="gpc-pruebas" class="pruebas-gpc"></div>
+  <article class="ficha" id="gpc-fund" aria-live="polite"></article>
+  <div id="gpc-adivina"></div>
+  <h4 class="sub">Camino de decisión</h4>
+  <div id="gpc-flujo"></div>
+</section>
+
+
+</main>
+<footer>
+  <p>Material de clase. Los tiempos de transporte son referencias de guías de laboratorios clínicos internacionales; confirma siempre con el manual de tu laboratorio.</p>
+  <p>Fuentes: <i>Las tinciones básicas en el laboratorio de microbiología: un enfoque gráfico</i> (UNAM, FES Zaragoza, 2020); SEIMC, Procedimiento en Microbiología Clínica n.º 37 (2010); Manual de laboratorio para la identificación y prueba de susceptibilidad a los antimicrobianos (OMS/CDC, 2004); tarjetas de enterobacterias de tu laboratorio. Las figuras son esquemas dibujados para esta página.</p>
+</footer>
+<script src="script.js"></script>
+<script src="figuras.js"></script>
+<script src="laboratorio.js"></script>
+<script src="grupos.js"></script>
+</body>
+</html>
